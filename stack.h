@@ -3,6 +3,8 @@
 
 #include <cstddef>
 #include <functional>
+#include <list>
+#include <map>
 #include <memory>
 #include <stdexcept>
 #include <utility>
@@ -87,7 +89,20 @@ class stack {
   }
 
  private:
-  // TODO
+  // Stack is implemented as a map (ordered by K, respecting no key duplication
+  // requirement). Each entry in map is a list of values associated with the
+  // key,
+  // + it's iterator to the main list. Main list (of iterators to map) holds
+  // order of pushing elements (so all methods can work in said complexity)
+  struct entry;
+  using key_map = std::map<K, std::list<entry>, C>;
+  using order_list = std::list<typename key_map::iterator>;
+  struct entry {
+    V value;
+    typename order_list::iterator iter;
+  };
+  key_map _data;
+  order_list _iterator_list;
 };
 
 }  // namespace cxx
