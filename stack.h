@@ -57,7 +57,15 @@ class stack {
 
   // O(log n), throws std::invalid_argument
   void pop() {
-    // TODO
+    if (_iterator_list.empty()) {
+      throw std::invalid_argument("Pusty stos.");
+    }
+    auto iter = _iterator_list.back();
+    iter->second.pop_back();
+    if (iter->second.empty()) {
+      _data.erase(iter);
+    }
+    _iterator_list.pop_back();
   }
   void pop(const K&) {
     // TODO
