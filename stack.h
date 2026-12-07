@@ -37,8 +37,22 @@ class stack {
   }
 
   // O(log n)
-  void push(const K&, const V&) {
-    // TODO
+  void push(const K& key, const V& val) {
+    auto [map_iter, inserted] = _data.try_emplace(key);
+    try {
+      _iterator_list.push_back(map_iter);
+      try {
+        map_iter->second.emplace_back(val, --_iterator_list.end());
+      } catch (...) {
+        _iterator_list.pop_back();
+        throw;
+      }
+    } catch (...) {
+      if (inserted) {
+        _data.erase(map_iter);
+      }
+      throw;
+    }
   }
 
   // O(log n), throws std::invalid_argument
