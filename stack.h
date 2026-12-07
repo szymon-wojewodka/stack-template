@@ -51,28 +51,46 @@ class stack {
 
   // O(1), throws std::invalid_argument
   std::pair<const K&, V&> front() {
-    // TODO
+    if (_iterator_list.empty()) {
+      throw std::invalid_argument("Nie ma elementu na stosie.");
+    }
+    auto iter = _iterator_list.back();
+    return {iter->first, iter->second.back().value};
   }
   std::pair<const K&, const V&> front() const {
-    // TODO
+    if (_iterator_list.empty()) {
+      throw std::invalid_argument("Nie ma elementu na stosie.");
+    }
+    auto iter = _iterator_list.back();
+    return {iter->first, iter->second.back().value};
   }
 
   // O(log n), throws std::invalid_argument
-  V& front(const K&) {
-    // TODO
+  V& front(const K& key) {
+    auto iter = _data.find(key);
+    if (iter == _data.end()) {
+      throw std::invalid_argument("Nie ma takiego klucza na stosie.");
+    }
+    return iter->second.back().value;
   }
-  const V& front(const K&) const {
-    // TODO
+  const V& front(const K& key) const {
+    auto iter = _data.find(key);
+    if (iter == _data.end()) {
+      throw std::invalid_argument("Nie ma takiego klucza na stosie.");
+    }
+    return iter->second.back().value;
   }
 
   // O(1)
-  std::size_t size() const noexcept {
-    // TODO
-  }
+  std::size_t size() const noexcept { return _iterator_list.size(); }
 
   // O(log n)
-  std::size_t count(const K&) const {
-    // TODO
+  std::size_t count(const K& key) const {
+    auto iter = _data.find(key);
+    if (iter == _data.end()) {
+      return 0;
+    }
+    return iter->second.size();
   }
 
   // O(n)
