@@ -67,8 +67,17 @@ class stack {
     }
     _iterator_list.pop_back();
   }
-  void pop(const K&) {
-    // TODO
+  void pop(const K& key) {
+    auto map_iter = _data.find(key);
+    if (map_iter == _data.end()) {
+      throw std::invalid_argument("Nie ma takiego klucza na stosie.");
+    }
+    auto iter = map_iter->second.back().iter;
+    map_iter->second.pop_back();
+    if (map_iter->second.empty()) {
+      _data.erase(map_iter);
+    }
+    _iterator_list.erase(iter);
   }
 
   // O(1), throws std::invalid_argument
