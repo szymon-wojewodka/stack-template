@@ -14,8 +14,43 @@ template <typename K, typename V, typename C = std::less<K>>
 class stack {
  public:
   class const_iterator {
-    // TODO
+   public:
+    using value_type = K;
+    using difference_type = std::ptrdiff_t;
+    using iterator_category = std::forward_iterator_tag;
+
+    const_iterator() = default;
+
+    const K& operator*() const noexcept { return map_iter->first; }
+
+    const K* operator->() const noexcept { return &map_iter->first; }
+
+    const_iterator& operator++() noexcept {
+      ++map_iter;
+      return *this;
+    }
+
+    const_iterator operator++(int) noexcept {
+      const_iterator result = *this;
+      ++*this;
+      return result;
+    }
+
+    bool operator==(const const_iterator& other) const noexcept = default;
+
+    friend class stack;
+
+   private:
+    typename key_map::const_iterator map_iter;
+    const_iterator(typename key_map::const_iterator given_map_iter) noexcept
+        : map_iter(given_map_iter) {}
   };
+
+  const_iterator cbegin() const noexcept {
+    return const_iterator(_data.cbegin());
+  }
+
+  const_iterator cend() const noexcept { return const_iterator(_data.cend()); }
 
   // O(1)
   stack() {
@@ -126,15 +161,8 @@ class stack {
 
   // O(n)
   void clear() noexcept {
-    // TODO
-  }
-
-  const_iterator cbegin() const noexcept {
-    // TODO
-  }
-
-  const_iterator cend() const noexcept {
-    // TODO
+    _data.clear();
+    _iterator_list.clear();
   }
 
  private:
